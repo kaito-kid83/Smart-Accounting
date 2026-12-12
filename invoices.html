@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Accounting | Invoices</title>
+<style>
+:root{--bg:#f4f7fb;--ink:#172033;--muted:#718096;--line:#e5eaf1;--brand:#3157d5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+.shell{display:flex;min-height:100vh}.sidebar{width:230px;background:#17233e;color:white;padding:24px 17px;flex-shrink:0}
+.logo{font-size:20px;font-weight:bold;margin:0 8px 30px}.logo span{color:#83a2ff}.nav a{display:block;color:#d2dbef;text-decoration:none;padding:12px;border-radius:9px;margin:5px 0;font-size:14px}.nav a.active,.nav a:hover{background:#2b3d66;color:white}
+.main{flex:1;min-width:0;padding:28px}.top,.card-head,.footer{display:flex;justify-content:space-between;align-items:center;gap:12px}.top{margin-bottom:22px}.crumb,.muted,.hint{color:var(--muted);font-size:12px}h1{font-size:25px;margin:8px 0}h2{font-size:16px;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:white;padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:bold}.primary{background:var(--brand);border-color:var(--brand);color:white}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:17px;box-shadow:0 8px 24px #1f30540c}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:18px}
+label{display:block;font-size:12px;color:#58657a;margin-bottom:7px;font-weight:bold}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:white}
+.status{background:#eaf8f1;color:#12815a;padding:6px 10px;border-radius:20px;font-size:11px}
+.table-wrap{overflow-x:auto;margin-top:16px}table{width:100%;border-collapse:collapse;min-width:620px}th{text-align:right;background:#f7f9fc;color:#68758a;font-size:12px;padding:12px}td{padding:9px;border-bottom:1px solid var(--line)}td input{min-width:70px}.item{min-width:170px}.amount{font-weight:bold}.remove{border:0;background:#fff1f1;color:#c44;padding:8px 11px;border-radius:7px;cursor:pointer}
+.bottom{display:grid;grid-template-columns:1fr 330px;gap:17px}.totals{background:#f8faff;border:1px solid var(--line);padding:15px;border-radius:10px;margin-top:14px}.total-line{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:13px;color:#59667b}.total-line input{width:75px}.grand{border-top:1px solid var(--line);margin-top:7px;padding-top:14px;font-size:17px;font-weight:bold;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}.footer{margin-top:8px}.hint{max-width:60%}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.bottom{grid-template-columns:1fr}.main{padding:20px}.sidebar{width:190px}}
+@media(max-width:620px){.shell{display:block}.sidebar{width:100%;padding:14px}.logo{margin:0 8px 10px}.nav{display:flex;overflow:auto;gap:4px}.nav a{white-space:nowrap;padding:9px}.main{padding:14px}.top{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.card{padding:15px}.footer{align-items:flex-start;flex-direction:column}}
+@media print{.sidebar,.top .actions,.add-row,.remove,.footer .actions{display:none!important}.main{padding:0}.card{box-shadow:none}}
+</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="logo">Smart <span>Accounting</span></div><nav class="nav">
+<a href="index.html" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a href="smart_accounting_customers.html" data-ar="العملاء" data-en="Customers">العملاء</a>
+<a class="active" href="invoices.html" data-ar="الفواتير" data-en="Invoices">الفواتير</a>
+<a href="#" data-ar="الموردون" data-en="Vendors">الموردون</a><a href="#" data-ar="المصروفات" data-en="Expenses">المصروفات</a><a href="#" data-ar="التقارير" data-en="Reports">التقارير</a>
+</nav></aside>
+<main class="main">
+<header class="top"><div><div class="crumb" data-ar="المبيعات / الفواتير / فاتورة جديدة" data-en="Sales / Invoices / New invoice">المبيعات / الفواتير / فاتورة جديدة</div><h1 data-ar="إنشاء فاتورة مبيعات" data-en="Create Sales Invoice">إنشاء فاتورة مبيعات</h1><div class="muted" data-ar="أدخل بيانات العميل والأصناف لحساب الإجمالي تلقائياً." data-en="Enter customer and items to calculate totals automatically.">أدخل بيانات العميل والأصناف لحساب الإجمالي تلقائياً.</div></div>
+<div class="actions"><button class="btn" id="langBtn">English</button><button class="btn" onclick="window.print()" data-ar="طباعة" data-en="Print">طباعة</button><button class="btn primary" onclick="saveDraft()" data-ar="حفظ الفاتورة" data-en="Save Invoice">حفظ الفاتورة</button></div></header>
+<section class="card"><div class="card-head"><h2 data-ar="معلومات الفاتورة" data-en="Invoice Information">معلومات الفاتورة</h2><span class="status" data-ar="مسودة" data-en="Draft">مسودة</span></div>
+<div class="grid">
+<div><label data-ar="رقم الفاتورة" data-en="Invoice Number">رقم الفاتورة</label><input value="INV-0001"></div>
+<div><label data-ar="العميل" data-en="Customer">العميل</label><select id="customer"><option value="" data-ar="اختر العميل" data-en="Select customer">اختر العميل</option><option>Al Amal Trading</option><option>Cash Customer</option></select></div>
+<div><label data-ar="تاريخ الفاتورة" data-en="Invoice Date">تاريخ الفاتورة</label><input id="invoiceDate" type="date"></div>
+<div><label data-ar="تاريخ الاستحقاق" data-en="Due Date">تاريخ الاستحقاق</label><input id="dueDate" type="date"></div>
+<div><label data-ar="طريقة الدفع" data-en="Payment Method">طريقة الدفع</label><select><option>Cash</option><option>Bank Transfer</option><option>Credit</option></select></div>
+<div><label data-ar="العملة" data-en="Currency">العملة</label><select><option>USD – US Dollar</option><option>YER – Yemeni Rial</option></select></div>
+</div></section>
+<section class="card"><div class="card-head"><h2 data-ar="أصناف الفاتورة" data-en="Invoice Items">أصناف الفاتورة</h2><button class="btn add-row" onclick="addRow()" data-ar="+ إضافة صنف" data-en="+ Add Item">+ إضافة صنف</button></div>
+<div class="table-wrap"><table><thead><tr><th data-ar="الصنف / الوصف" data-en="Item / Description">الصنف / الوصف</th><th data-ar="الكمية" data-en="Quantity">الكمية</th><th data-ar="السعر" data-en="Unit Price">السعر</th><th data-ar="الإجمالي" data-en="Amount">الإجمالي</th><th data-ar="حذف" data-en="Remove">حذف</th></tr></thead>
+<tbody id="items"><tr><td><input class="item" value="Office Supplies"></td><td><input class="qty" type="number" min="0" value="1" oninput="calculate()"></td><td><input class="price" type="number" min="0" value="500" oninput="calculate()"></td><td class="amount">500.00</td><td><button class="remove" onclick="removeRow(this)">×</button></td></tr></tbody></table></div></section>
+<div class="bottom"><section class="card"><h2 data-ar="ملاحظات وشروط الدفع" data-en="Notes & Payment Terms">ملاحظات وشروط الدفع</h2><div style="margin-top:15px"><label data-ar="ملاحظات تظهر في الفاتورة" data-en="Invoice Notes">ملاحظات تظهر في الفاتورة</label><textarea placeholder="شكراً لتعاملكم معنا..."></textarea></div></section>
+<section class="card"><h2 data-ar="ملخص الفاتورة" data-en="Invoice Summary">ملخص الفاتورة</h2><div class="totals">
+<div class="total-line"><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span><strong id="subtotal">500.00</strong></div>
+<div class="total-line"><span data-ar="الخصم (%)" data-en="Discount (%)">الخصم (%)</span><input id="discount" type="number" min="0" max="100" value="0" oninput="calculate()"></div>
+<div class="total-line"><span data-ar="الضريبة (%)" data-en="Tax (%)">الضريبة (%)</span><input id="tax" type="number" min="0" max="100" value="0" oninput="calculate()"></div>
+<div class="total-line grand"><span data-ar="الإجمالي النهائي" data-en="Grand Total">الإجمالي النهائي</span><strong id="grandTotal">500.00</strong></div>
+</div></section></div>
+<div class="footer"><span class="hint" data-ar="نسخة تجريبية: البيانات لا تُحفظ في قاعدة بيانات بعد." data-en="Prototype: invoice data is not stored in a database yet.">نسخة تجريبية: البيانات لا تُحفظ في قاعدة بيانات بعد.</span><div class="actions"><button class="btn" onclick="resetForm()" data-ar="إعادة ضبط" data-en="Reset">إعادة ضبط</button><button class="btn primary" onclick="saveDraft()" data-ar="حفظ الفاتورة" data-en="Save Invoice">حفظ الفاتورة</button></div></div>
+</main></div>
+<script>
+let lang='ar';
+function calculate(){let subtotal=0;document.querySelectorAll('#items tr').forEach(r=>{let q=Math.max(0,+r.querySelector('.qty').value||0),p=Math.max(0,+r.querySelector('.price').value||0),v=q*p;subtotal+=v;r.querySelector('.amount').textContent=v.toFixed(2)});let d=Math.min(100,Math.max(0,+document.getElementById('discount').value||0)),t=Math.min(100,Math.max(0,+document.getElementById('tax').value||0));document.getElementById('subtotal').textContent=subtotal.toFixed(2);document.getElementById('grandTotal').textContent=(subtotal*(1-d/100)*(1+t/100)).toFixed(2)}
+function addRow(){let r=document.createElement('tr');r.innerHTML='<td><input class="item" placeholder="Item description"></td><td><input class="qty" type="number" min="0" value="1" oninput="calculate()"></td><td><input class="price" type="number" min="0" value="0" oninput="calculate()"></td><td class="amount">0.00</td><td><button class="remove" onclick="removeRow(this)">×</button></td>';document.getElementById('items').appendChild(r);calculate()}
+function removeRow(b){b.closest('tr').remove();calculate()}
+function resetForm(){if(confirm(lang==='ar'?'إعادة ضبط الفاتورة؟':'Reset invoice?')){document.getElementById('items').innerHTML='';addRow();document.getElementById('discount').value=0;document.getElementById('tax').value=0;calculate()}}
+function saveDraft(){if(!document.getElementById('customer').value){alert(lang==='ar'?'يرجى اختيار العميل أولاً.':'Please select a customer first.');return}alert(lang==='ar'?'تم التحقق من البيانات. الحفظ الدائم سيضاف عند ربط قاعدة البيانات.':'Details validated. Persistent saving will be added with the database.')}
+document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=e.dataset[lang]);document.getElementById('langBtn').textContent=lang==='ar'?'English':'العربية';};
+let now=new Date();document.getElementById('invoiceDate').value=now.toISOString().slice(0,10);now.setDate(now.getDate()+30);document.getElementById('dueDate').value=now.toISOString().slice(0,10);calculate();
+</script></body></html>
