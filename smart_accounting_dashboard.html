@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Accounting | لوحة التحكم</title>
+  <style>
+    :root{--navy:#082b57;--blue:#1677e8;--cyan:#19b6c9;--ink:#13233f;--muted:#71809a;--line:#e6edf5;--bg:#f4f7fb;--green:#169b62;--orange:#f39a35;--purple:#8063e8;--card:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+    button,input,select{font:inherit}.app{min-height:100vh;display:flex}
+    aside{width:245px;background:linear-gradient(180deg,#082b57,#061f42);color:#fff;padding:22px 14px;display:flex;flex-direction:column;flex-shrink:0}
+    .brand{display:flex;align-items:center;gap:12px;padding:5px 12px 28px;font-size:19px;font-weight:700}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#19c4cf,#1475ed);display:grid;place-items:center;font-size:23px}
+    nav{display:grid;gap:7px}.nav-link{border:0;background:transparent;color:#d6e4f7;text-align:right;padding:12px 14px;border-radius:11px;cursor:pointer;display:flex;gap:12px;align-items:center;font-size:14px}.nav-link span:first-child{width:22px;text-align:center;font-size:18px}.nav-link.active,.nav-link:hover{background:#1265c6;color:white}
+    .side-bottom{margin-top:auto;color:#c7d7eb;font-size:12px;padding:18px 12px 4px;line-height:1.8}
+    main{min-width:0;flex:1;padding:24px 28px 36px}.topbar{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-bottom:23px;flex-wrap:wrap}.heading h1{font-size:24px;margin:0 0 5px}.heading p{margin:0;color:var(--muted);font-size:13px}.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.tool{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 12px;color:var(--ink)}.lang{cursor:pointer}.avatar{width:38px;height:38px;border-radius:50%;background:#dcecff;color:#125cb0;display:grid;place-items:center;font-weight:bold}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px rgba(24,55,94,.035)}
+    .metric{position:relative;overflow:hidden}.metric-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px}.metric-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px}.metric strong{display:block;font-size:27px;margin:13px 0 8px;letter-spacing:.2px}.trend{font-size:12px;color:var(--green)}.metric:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;background:currentColor;opacity:.035;left:-28px;bottom:-45px}
+    .blue .metric-icon{background:#e6f1ff;color:var(--blue)}.teal .metric-icon{background:#e4f8f5;color:#159c83}.green .metric-icon{background:#e8f7ed;color:var(--green)}.purple .metric-icon{background:#f0ebff;color:var(--purple)}
+    .section-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:15px;margin-top:16px}.card-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 17px;font-size:16px}.legend{display:flex;gap:15px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px}.chart-wrap{height:230px;position:relative}.chart-wrap svg{width:100%;height:100%;overflow:visible}.axis{stroke:#e8eef6;stroke-width:1}.line-a{fill:none;stroke:#1677e8;stroke-width:3;stroke-linecap:round}.line-b{fill:none;stroke:#f39a35;stroke-width:3;stroke-linecap:round}.chart-label{fill:#8290a6;font-size:11px}
+    .donut-area{display:flex;align-items:center;justify-content:center;gap:24px;min-height:225px;flex-wrap:wrap}.donut{width:158px;height:158px;border-radius:50%;background:conic-gradient(#1677e8 0 32%,#18a77a 32% 62%,#f39a35 62% 84%,#8063e8 84% 100%);display:grid;place-items:center}.donut:before{content:"15,200";width:104px;height:104px;border-radius:50%;background:white;display:grid;place-items:center;font-size:18px;font-weight:bold}.key{display:grid;gap:13px;font-size:13px;color:var(--muted)}.key b{color:var(--ink);margin-inline-start:8px}
+    .lower{display:grid;grid-template-columns:1.65fr 1fr;gap:15px;margin-top:16px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:590px;font-size:13px}th{text-align:right;background:#f7f9fc;color:#66758d;font-weight:600}td,th{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.status{display:inline-block;border-radius:20px;padding:4px 10px;font-size:11px;background:#e6f7ef;color:#138553}.status.open{background:#e9f2ff;color:#176bd0}.status.sent{background:#f0ebff;color:#7254d6}
+    .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{border:1px solid var(--line);background:#fff;border-radius:13px;padding:15px 7px;cursor:pointer;color:var(--ink);display:grid;gap:8px;justify-items:center;font-size:12px}.action:hover{border-color:#8bbcf3;background:#f7fbff}.action i{font-style:normal;font-size:22px;background:#eaf3ff;color:#1677e8;width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+    .search{width:180px}.mobile-menu{display:none;border:0;background:white;border-radius:10px;padding:9px 12px;font-size:20px}
+    .toast{position:fixed;bottom:20px;left:20px;background:#092d58;color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 8px 25px #0002;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:1100px){aside{width:205px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-grid,.lower{grid-template-columns:1fr}}
+    @media(max-width:720px){.app{display:block}aside{position:fixed;z-index:5;inset:0 auto 0 0;width:255px;transform:translateX(-105%);transition:.25s;box-shadow:0 0 0 100vmax transparent;direction:rtl}aside.open{transform:translateX(0);box-shadow:0 0 0 100vmax #06172b66}main{padding:17px 13px}.mobile-menu{display:block}.heading h1{font-size:19px}.heading{flex:1}.tools{width:100%;justify-content:space-between}.search{flex:1;min-width:110px}.grid{gap:9px}.card{padding:14px}.metric strong{font-size:21px}.metric-top{font-size:11px}.metric-icon{width:35px;height:35px}.section-grid,.lower{gap:10px;margin-top:10px}.chart-wrap{height:190px}.donut-area{gap:15px}.actions{gap:6px}.action{font-size:11px;padding:12px 4px}}
+    @media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.metric strong{font-size:19px}.legend{gap:8px;font-size:11px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside id="sidebar">
+    <div class="brand"><div class="brand-mark">↗</div><span>Smart Accounting</span></div>
+    <nav>
+      <button class="nav-link active"><span>▦</span><span data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</span></button>
+      <button class="nav-link"><span>▥</span><span data-ar="المبيعات" data-en="Sales">المبيعات</span></button>
+      <button class="nav-link"><span>🛒</span><span data-ar="المشتريات" data-en="Purchases">المشتريات</span></button>
+      <button class="nav-link"><span>♙</span><span data-ar="العملاء" data-en="Customers">العملاء</span></button>
+      <button class="nav-link"><span>♧</span><span data-ar="الموردون" data-en="Vendors">الموردون</span></button>
+      <button class="nav-link"><span>▤</span><span data-ar="البنوك" data-en="Banking">البنوك</span></button>
+      <button class="nav-link"><span>▧</span><span data-ar="التقارير" data-en="Reports">التقارير</span></button>
+      <button class="nav-link"><span>⚙</span><span data-ar="الإعدادات" data-en="Settings">الإعدادات</span></button>
+    </nav>
+    <div class="side-bottom"><span data-ar="هل تحتاج إلى مساعدة؟" data-en="Need help?">هل تحتاج إلى مساعدة؟</span><br>support@smartaccounting.test</div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="heading"><h1 data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</h1><p data-ar="مرحباً بك في نظامك المحاسبي" data-en="Welcome to your accounting workspace">مرحباً بك في نظامك المحاسبي</p></div>
+      <div class="tools">
+        <select class="tool" aria-label="Date range"><option data-ar="آخر 6 أشهر" data-en="Last 6 months">آخر 6 أشهر</option><option data-ar="هذا الشهر" data-en="This month">هذا الشهر</option><option data-ar="هذا العام" data-en="This year">هذا العام</option></select>
+        <input class="tool search" id="search" placeholder="بحث في العمليات..." data-placeholder-ar="بحث في العمليات..." data-placeholder-en="Search transactions...">
+        <button class="tool lang" id="langBtn">English / العربية</button><div class="avatar">SA</div>
+      </div>
+    </header>
+    <section class="grid">
+      <article class="card metric blue"><div class="metric-top"><span data-ar="إجمالي الإيرادات" data-en="Total Revenue">إجمالي الإيرادات</span><span class="metric-icon">▥</span></div><strong>$24,500</strong><div class="trend">▲ 12% <span data-ar="مقارنة بالفترة السابقة" data-en="vs last period">مقارنة بالفترة السابقة</span></div></article>
+      <article class="card metric teal"><div class="metric-top"><span data-ar="المصروفات" data-en="Expenses">المصروفات</span><span class="metric-icon">▣</span></div><strong>$15,200</strong><div class="trend">▲ 8% <span data-ar="مقارنة بالفترة السابقة" data-en="vs last period">مقارنة بالفترة السابقة</span></div></article>
+      <article class="card metric green"><div class="metric-top"><span data-ar="صافي الربح" data-en="Net Profit">صافي الربح</span><span class="metric-icon">◉</span></div><strong>$9,300</strong><div class="trend">▲ 18% <span data-ar="مقارنة بالفترة السابقة" data-en="vs last period">مقارنة بالفترة السابقة</span></div></article>
+      <article class="card metric purple"><div class="metric-top"><span data-ar="النقدية والبنوك" data-en="Cash & Bank">النقدية والبنوك</span><span class="metric-icon">▤</span></div><strong>$18,750</strong><div class="trend">▲ 10% <span data-ar="مقارنة بالفترة السابقة" data-en="vs last period">مقارنة بالفترة السابقة</span></div></article>
+    </section>
+    <section class="section-grid">
+      <article class="card">
+        <h2 class="card-title"><span data-ar="الإيرادات والمصروفات" data-en="Revenue vs Expenses">الإيرادات والمصروفات</span><span class="legend"><span><i class="dot" style="background:#1677e8"></i><span data-ar="الإيرادات" data-en="Revenue">الإيرادات</span></span><span><i class="dot" style="background:#f39a35"></i><span data-ar="المصروفات" data-en="Expenses">المصروفات</span></span></span></h2>
+        <div class="chart-wrap"><svg viewBox="0 0 650 230" preserveAspectRatio="none" role="img" aria-label="Revenue and expenses chart">
+          <g class="axis"><path d="M40 20V195H635M40 151H635M40 107H635M40 63H635"/></g>
+          <g class="chart-label"><text x="5" y="199">0</text><text x="2" y="155">5k</text><text x="0" y="111">10k</text><text x="0" y="67">15k</text><text x="65" y="220">Jun</text><text x="175" y="220">Jul</text><text x="285" y="220">Aug</text><text x="395" y="220">Sep</text><text x="505" y="220">Oct</text><text x="605" y="220">Nov</text></g>
+          <polyline class="line-a" points="40,150 150,115 260,99 370,88 480,72 590,48"/><polyline class="line-b" points="40,171 150,150 260,141 370,146 480,128 590,105"/>
+          <g fill="#1677e8"><circle cx="40" cy="150" r="4"/><circle cx="150" cy="115" r="4"/><circle cx="260" cy="99" r="4"/><circle cx="370" cy="88" r="4"/><circle cx="480" cy="72" r="4"/><circle cx="590" cy="48" r="4"/></g>
+          <g fill="#f39a35"><circle cx="40" cy="171" r="4"/><circle cx="150" cy="150" r="4"/><circle cx="260" cy="141" r="4"/><circle cx="370" cy="146" r="4"/><circle cx="480" cy="128" r="4"/><circle cx="590" cy="105" r="4"/></g>
+        </svg></div>
+      </article>
+      <article class="card"><h2 class="card-title"><span data-ar="توزيع المصروفات" data-en="Expense Breakdown">توزيع المصروفات</span><span>◔</span></h2><div class="donut-area"><div class="donut"></div><div class="key"><div>🔵 <span data-ar="الإيجار" data-en="Rent">الإيجار</span><b>32%</b></div><div>🟢 <span data-ar="الرواتب" data-en="Salaries">الرواتب</span><b>30%</b></div><div>🟠 <span data-ar="الخدمات" data-en="Utilities">الخدمات</span><b>22%</b></div><div>🟣 <span data-ar="أخرى" data-en="Other">أخرى</span><b>16%</b></div></div></div></article>
+    </section>
+    <section class="lower">
+      <article class="card"><h2 class="card-title"><span data-ar="أحدث العمليات" data-en="Recent Transactions">أحدث العمليات</span><a href="#" style="color:#1677e8;text-decoration:none;font-size:12px" id="viewAll" data-ar="عرض الكل ←" data-en="View all →">عرض الكل ←</a></h2>
+        <div class="table-wrap"><table id="transactions"><thead><tr><th data-ar="التاريخ" data-en="Date">التاريخ</th><th data-ar="الوصف" data-en="Description">الوصف</th><th data-ar="التصنيف" data-en="Category">التصنيف</th><th data-ar="المبلغ" data-en="Amount">المبلغ</th><th data-ar="الحالة" data-en="Status">الحالة</th></tr></thead><tbody>
+          <tr><td>2026-11-29</td><td>دفعة عميل - الأمل للتجارة</td><td>مبيعات</td><td>$5,000</td><td><span class="status">مدفوع</span></td></tr>
+          <tr><td>2026-11-28</td><td>فاتورة مورد - الصفاء</td><td>مشتريات</td><td>$2,800</td><td><span class="status open">مفتوح</span></td></tr>
+          <tr><td>2026-11-27</td><td>إيجار المكتب</td><td>مصروفات</td><td>$1,200</td><td><span class="status">مدفوع</span></td></tr>
+          <tr><td>2026-11-25</td><td>فاتورة - الأمل للتجارة</td><td>مبيعات</td><td>$3,500</td><td><span class="status sent">مرسل</span></td></tr>
+          <tr><td>2026-11-24</td><td>إيداع بنكي</td><td>بنوك</td><td>$4,000</td><td><span class="status">مكتمل</span></td></tr>
+        </tbody></table></div>
+      </article>
+      <article class="card"><h2 class="card-title"><span data-ar="إجراءات سريعة" data-en="Quick Actions">إجراءات سريعة</span><span>✦</span></h2><div class="actions">
+        <button class="action" data-action="إنشاء فاتورة جديدة"><i>▤</i><span data-ar="إنشاء فاتورة" data-en="Create Invoice">إنشاء فاتورة</span></button>
+        <button class="action" data-action="تسجيل مصروف جديد"><i>▣</i><span data-ar="تسجيل مصروف" data-en="Record Expense">تسجيل مصروف</span></button>
+        <button class="action" data-action="إضافة عميل جديد"><i>♙</i><span data-ar="إضافة عميل" data-en="Add Customer">إضافة عميل</span></button>
+      </div></article>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  let english=false;
+  const toast=document.getElementById('toast');
+  function notify(message){toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2300)}
+  document.getElementById('langBtn').addEventListener('click',()=>{
+    english=!english;document.documentElement.lang=english?'en':'ar';document.documentElement.dir=english?'ltr':'rtl';
+    document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=english?el.dataset.en:el.dataset.ar);
+    document.querySelectorAll('[data-placeholder-ar]').forEach(el=>el.placeholder=english?el.dataset.placeholderEn:el.dataset.placeholderAr);
+    document.getElementById('langBtn').textContent=english?'العربية / English':'English / العربية';
+    document.getElementById('search').placeholder=english?'Search transactions...':'بحث في العمليات...';
+  });
+  document.querySelectorAll('.nav-link').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+    notify((english?'Section selected: ':'تم اختيار القسم: ')+btn.innerText.replace(/\n/g,' '));
+    if(innerWidth<=720)document.getElementById('sidebar').classList.remove('open');
+  }));
+  document.querySelectorAll('.action').forEach(btn=>btn.addEventListener('click',()=>notify((english?'Demo action: ':'إجراء تجريبي: ')+btn.dataset.action)));
+  document.getElementById('search').addEventListener('input',e=>{
+    const q=e.target.value.toLowerCase();
+    document.querySelectorAll('#transactions tbody tr').forEach(row=>row.style.display=row.innerText.toLowerCase().includes(q)?'':'none');
+  });
+  document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+  document.getElementById('viewAll').addEventListener('click',e=>{e.preventDefault();notify(english?'Showing recent transactions':'هذه أحدث العمليات المسجلة في النسخة التجريبية')});
+</script>
+</body>
+</html>
